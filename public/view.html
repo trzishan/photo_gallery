@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head>
+    <title>View Image</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="bar">
+      <a href="/">⬅ Back</a>
+      <h1>📸 Image Gallery</h1>
+
+      <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required class="bar_btn" />
+        <button type="submit" class="bar_btn">Upload</button>
+      </form>
+
+      <button onclick="bigger()">+</button>
+      <button onclick="smaller()">-</button>
+    </div>
+
+    <div id="image"></div>
+
+    <script>
+      const imageName = window.location.pathname.split("/").pop();
+
+      document.getElementById("image").innerHTML = `<img src="/uploads/${imageName}" id="full">`;
+
+
+        let image = document.getElementById('full')
+
+
+        function bigger(){
+            height = image.clientHeight + 100
+            image.style.height = height + 'px'
+            console.log(`height is ${image_size}`)
+            console.log("being called +++")
+        };
+
+        function smaller(){
+            
+            height = image.clientHeight - 100
+            width = image.clientWidth - 100
+            image.style.height = height + 'px'
+            
+            image.style.width = width + 'px'
+            console.log(`height is ${image_size}`)
+            console.log("being called +++")
+        };
+    </script>
+  </body>
+</html>

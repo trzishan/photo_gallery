@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="bar">
+      <h1>📸 Image Gallery</h1>
+
+      <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required class="bar_btn" style="display: none;" id="fileInput"/>
+        <button type="submit" class="bar_btn" id="input_btn">Choose File</button>
+        <button type="submit" class="bar_btn">Upload</button>
+      </form>
+    </div>
+
+    <div id="gallery"></div>
+
+    <script>
+        const fileInput = document.getElementById("fileInput")
+        const input_btn = document.getElementById("input_btn")
+            input_btn.addEventListener('click', function() {
+            fileInput.click(); // Programmatically trigger the hidden input's click event
+        });
+      async function loadImages() {
+        const res = await fetch("/images");
+        const images = await res.json();
+
+        const gallery = document.getElementById("gallery");
+        gallery.innerHTML = "";
+
+        images.forEach((name) => {
+          const div = document.createElement("div");
+          div.className = "item";
+
+          div.innerHTML = `
+      <a href="/view/${name}">
+        <img src="/uploads/${name}">
+      </a>
+      <button onclick="deleteImage('${name}')">Delete</button>
+    `;
+          gallery.appendChild(div);
+        });
+      }
+
+      async function deleteImage(name) {
+        await fetch("/images/" + name, { method: "DELETE" });
+        loadImages();
+      }
+
+      loadImages();
+    </script>
+  </body>
+</html>
